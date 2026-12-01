@@ -55,6 +55,7 @@ step then wrapped the converted PNGs losslessly in PDF, which kept them at full 
     smaller screen-resolution copy would do for readers.
   - Git LFS for the PDFs: possible, but GitHub's free LFS allowance is limited, and
     GitHub Pages does not serve LFS files.
+    
 - **Downsampling, once Lara gives a target ppi.** This is the main fix. Best done at the
   source: add a target-ppi step to `issues/image-quality/convert-images-cmyk.R`, based on
   each image's printed width, so `images-cmyk/` holds right-sized copies. Downsampling the
