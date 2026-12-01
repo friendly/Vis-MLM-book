@@ -59,9 +59,13 @@ place to log new items. `Tasks-Issues.md` stays where it is as the original proj
 
   - [ ] Prelims --- CRC inserts them; asked Lara whether to remove our placeholder copyright page (`latex/before-body.tex`).
 
-  - [ ] Send the reply to Lara --- CMYK work checked 2026-11-27. Update the CMYK paragraph of the draft first (it still says Gavin "is working on" it), and fold in the PDF-size questions from `production/reply-Lara-bigPDFs.md`.
+  - [ ] Send the reply to Lara --- READY 2026-12-01. `production/reply-Lara-preflight.md` / `.docx` are final: CMYK paragraph updated, contact sheet described, PDF-size questions folded in (Git-growth notes dropped; they stay in `reply-Lara-bigPDFs.md`). Dropbox links in the reply point to copies in `C:\Dropbox\Documents\books\Vis-MLM-CRC\`: `Vis-MLM-2026-11-28.pdf` and `cmyk-contact-sheet.pdf`. One leftover typo to fix before sending: "What, exactly is does your team".
 
   - [x] Next full build: check `index.log` has no `Missing character` lines, `pdffonts index.pdf` has no `emb no` rows, and Fig 7.17 looks right --- all OK on Gavin's build, 2026-11-27.
+
+  - [x] Full build on master (`./build.sh --all`, 2026-11-28; committed `a97a1480`, including `pdf/Vis-MLM.pdf`) --- 536 pp.; 0 `Missing character`, 0 undefined refs; 290/290 fonts embedded; images 72 CMYK, 11 gray, 1 RGB (cover, p. 1). HTML online-only appendices present. Use `build.sh`, not a plain `quarto render`: that skips `--profile online` and deletes the appendices from `docs/`.
+
+  - [ ] Fig 7.17 (minor): in the `income*type` panel the `bc` and `prof` lines are two similar blues and the legend text is tiny. Consider distinct colours / larger key.
 
 ### Image quality: CMYK conversion + low-DPI images for CRC print submission
 
@@ -79,7 +83,9 @@ place to log new items. `Tasks-Issues.md` stays where it is as the original proj
 
   - [x] **MF:** review and merge the PR --- merged 2026-11-27.
 
-  - [ ] **MF:** send PDF + reply to Lara. Ask her first about image resolution and file size (`production/reply-Lara-bigPDFs.md`); downsample `images-cmyk/` if she gives a target ppi, then rebuild.
+  - [ ] **MF:** send PDF + reply to Lara (ready 2026-12-01, see CRC preflight list above). The reply asks about image resolution, file size, delivery, figure files and the cover.
+
+  - [ ] When Lara answers: downsample `images-cmyk/` to her target ppi (add a step to `convert-images-cmyk.R` based on printed width), rebuild with `build.sh --all`, re-run the preflight checks. This should bring the PDF back to ~40 MB (now 73 MB; GitHub warns over 50 MB on push).
 
   - [ ] Optional: the four low-DPI special cases (e.g. redraw `datasaurus-dozen` from the **datasauRus** package).
 
